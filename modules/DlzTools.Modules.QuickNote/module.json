@@ -1,0 +1,10 @@
+{
+  "id": "quick-note",
+  "name": "快捷便签",
+  "description": "Ctrl+Alt+N 随手记便签，内容自动保存。",
+  "version": "0.1.0",
+  "assembly": "DlzTools.Modules.QuickNote.dll",
+  "entryType": "DlzTools.Modules.QuickNote.QuickNoteModule",
+  "author": "DLZ",
+  "defaultEnabled": true
+}

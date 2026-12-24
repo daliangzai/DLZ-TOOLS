@@ -1,0 +1,149 @@
+<Window x:Class="DlzTools.Host.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DLZ-TOOLS"
+        Width="1020" Height="660" MinWidth="860" MinHeight="540"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F9"
+        FontFamily="Microsoft YaHei UI, Segoe UI"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        Icon="pack://application:,,,/Assets/dlz.ico">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="304"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 左侧：品牌 + 模块列表 + 状态 -->
+        <Border Grid.Column="0" Background="#FAFBFD" BorderBrush="#E6E9EF" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="20,22,20,16">
+                    <Border Width="40" Height="40" CornerRadius="10" Background="#2563EB">
+                        <TextBlock Text="D" Foreground="White" FontSize="22" FontWeight="Bold" FontFamily="Segoe UI"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="DLZ-TOOLS" FontSize="16.5" FontWeight="SemiBold" Foreground="#111827"/>
+                        <TextBlock Text="{Binding VersionLabel}" FontSize="11.5" Foreground="#6B7280" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <ListBox Grid.Row="1" Margin="12,4,12,8"
+                         ItemsSource="{Binding Modules}"
+                         SelectedItem="{Binding SelectedModule, Mode=TwoWay}"
+                         Style="{StaticResource ModuleListBoxStyle}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Width="8" Height="8" CornerRadius="4" Background="{Binding StateBrush}"
+                                        VerticalAlignment="Top" Margin="0,6,10,0"/>
+
+                                <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="#111827"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Description}" FontSize="11.5" Foreground="#6B7280"
+                                               Margin="0,3,0,0" TextWrapping="Wrap" LineHeight="17"/>
+                                </StackPanel>
+
+                                <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitchStyle}"
+                                          IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                          VerticalAlignment="Center" ToolTip="启用 / 停用"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <Border Grid.Row="2" BorderBrush="#E6E9EF" BorderThickness="0,1,0,0" Padding="20,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding StatusText}" FontSize="11.5" Foreground="#4B5563"/>
+                        <TextBlock Text="关闭窗口后驻留系统托盘" FontSize="11" Foreground="#9CA3AF" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- 右侧：当前模块详情 -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#FAFBFD" BorderBrush="#E6E9EF" BorderThickness="0,0,0,1"
+                    Padding="28,22,28,18" MinHeight="104">
+                <Grid DataContext="{Binding SelectedModule}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name}" FontSize="22" FontWeight="SemiBold" Foreground="#0F172A"/>
+                            <TextBlock Text="{Binding VersionLabel}" FontSize="12" Foreground="#6B7280"
+                                       VerticalAlignment="Bottom" Margin="10,0,0,5"/>
+                            <Border CornerRadius="10" Padding="9,2" Margin="12,0,0,3" VerticalAlignment="Bottom"
+                                    Background="{Binding StatePillBackground}">
+                                <TextBlock Text="{Binding StateText}" FontSize="11" Foreground="{Binding StatePillForeground}"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="{Binding Description}" FontSize="13" Foreground="#4B5563"
+                                   Margin="0,6,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                        <TextBlock Text="启用" FontSize="12.5" Foreground="#4B5563" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <CheckBox Style="{StaticResource ToggleSwitchStyle}"
+                                  IsChecked="{Binding IsEnabled, Mode=TwoWay}" ToolTip="启用 / 停用"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 错误横幅 -->
+            <Border Grid.Row="1" DataContext="{Binding SelectedModule}" Margin="28,16,28,0" Padding="12,10"
+                    Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="8"
+                    Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#B91C1C" FontSize="12.5" TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- 模块内容 / 占位 -->
+            <Border Grid.Row="2" Margin="28,20,28,26" Background="White" BorderBrush="#E6E9EF"
+                    BorderThickness="1" CornerRadius="12">
+                <Grid>
+                    <ContentControl Content="{Binding SelectedModule.View}"/>
+
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="32"
+                                Visibility="{Binding SelectedModule.FallbackVisible, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{Binding SelectedModule.FallbackTitle}" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="#374151" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding SelectedModule.FallbackHint}" FontSize="12.5" Foreground="#6B7280"
+                                   TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420" Margin="0,8,0,0" LineHeight="20"/>
+                    </StackPanel>
+
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="32"
+                                Visibility="{Binding EmptyModulesVisible, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="未发现模块" FontSize="16" FontWeight="SemiBold" Foreground="#374151" HorizontalAlignment="Center"/>
+                        <TextBlock Text="请确认程序目录下存在 modules 文件夹，且每个模块目录中包含 module.json。"
+                                   FontSize="12.5" Foreground="#6B7280" TextAlignment="Center" TextWrapping="Wrap"
+                                   MaxWidth="420" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

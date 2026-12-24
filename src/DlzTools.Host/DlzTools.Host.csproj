@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>DlzTools.Host</RootNamespace>
+    <AssemblyName>DLZ-TOOLS</AssemblyName>
+    <ApplicationIcon>Assets\dlz.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <!-- WPF 与 WinForms 共用时，去掉隐式 using，避免 Application / MessageBox 等类型冲突 -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DlzTools.Core\DlzTools.Core.csproj" />
+    <!-- 只保证构建顺序与产物存在，不直接引用模块程序集 -->
+    <ProjectReference Include="..\..\modules\DlzTools.Modules.QuickNote\DlzTools.Modules.QuickNote.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ProjectReference Include="..\..\modules\DlzTools.Modules.KeepAwake\DlzTools.Modules.KeepAwake.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\dlz.ico" />
+  </ItemGroup>
+
+  <Target Name="CopyModulesToOutput" AfterTargets="Build">
+    <ItemGroup>
+      <ModuleOutputFiles Include="$(RepoRoot)artifacts\modules\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModuleOutputFiles)" DestinationFiles="@(ModuleOutputFiles->'$(OutDir)modules\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyModulesToPublish" AfterTargets="Publish">
+    <ItemGroup>
+      <ModuleOutputFiles Include="$(RepoRoot)artifacts\modules\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModuleOutputFiles)" DestinationFiles="@(ModuleOutputFiles->'$(PublishDir)modules\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
