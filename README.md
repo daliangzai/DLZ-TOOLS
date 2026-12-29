@@ -50,6 +50,8 @@ DLZ-TOOLS/
 
 环境：Windows 10 1809+ / Windows 11，.NET 10 SDK（构建）；运行发布版需要 .NET 10 Desktop Runtime。
 
+也可以直接从 GitHub Releases 下载 `DLZ-TOOLS-v0.1.0-win-x64.zip`，解压后运行其中的 `DLZ-TOOLS.exe`。
+
 ```powershell
 # 还原 + 调试构建
 dotnet build DLZ-Tools.sln -c Debug
