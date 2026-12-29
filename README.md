@@ -2,7 +2,7 @@
 
 模块化、轻量、高鲁棒的 Windows 个人工具箱，定位类似 PowerToys：常驻托盘，每个功能是一个可独立启停、独立加载的模块。
 
-当前版本 `0.1.0` 附带 2 个参考模块（快捷便签、防休眠）和 1 个音频占用监视模块，用来演示和验证整套模块机制。
+当前版本 `0.1.1` 附带 2 个参考模块（快捷便签、防休眠）和 1 个音频占用监视模块，用来演示和验证整套模块机制。
 
 ![主界面](docs/assets/main-window.png)
 
@@ -50,7 +50,7 @@ DLZ-TOOLS/
 
 环境：Windows 10 1809+ / Windows 11，.NET 10 SDK（构建）；运行发布版需要 .NET 10 Desktop Runtime。
 
-也可以直接从 GitHub Releases 下载 `DLZ-TOOLS-v0.1.0-win-x64.zip`，解压后运行其中的 `DLZ-TOOLS.exe`。
+也可以直接从 GitHub Releases 下载 `DLZ-TOOLS-v0.1.1-win-x64.zip`，解压后运行其中的 `DLZ-TOOLS.exe`。
 
 ```powershell
 # 还原 + 调试构建
