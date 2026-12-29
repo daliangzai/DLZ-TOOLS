@@ -161,7 +161,7 @@ public interface IModuleContext
 
 - **不启用就不加载**：启动只读清单；`quick-note` 这类默认启用模块只在 `StartEnabledModules` 时加载。
 - **界面懒创建**：`CreateView` 在首次查看该模块页面时才调用；`QuickNote` 的便签窗口在第一次按热键或点击按钮时才创建。
-- **按需轮询**：模块空闲时没有计时器；`QuickNote` 的 `DispatcherTimer` 只在输入后启动 700 ms 防抖并随即停止；`AudioMonitor` 的后台轮询线程只在悬浮窗可见时运行，隐藏或停用模块即停止。
+- **按需轮询**：模块空闲时没有计时器；`QuickNote` 的 `DispatcherTimer` 只在输入后启动 700 ms 防抖并随即停止；`AudioMonitor` 的后台轮询线程只在悬浮窗可见且未最小化时运行，隐藏、最小化或停用模块即停止。
 - **启动耗时**：`ModuleManager` 对 `Initialize` 计时，超过 250 ms 写警告，提醒作者把初始化保持在轻量级。
 - **实测参考**（Release 发布版，主窗口打开，快捷便签运行）：工作集约 138 MB，私有内存约 80 MB，启动 CPU 累计约 0.8 秒，空闲时无持续 CPU 占用。
 

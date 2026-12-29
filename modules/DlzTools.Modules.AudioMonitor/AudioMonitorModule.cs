@@ -29,13 +29,17 @@ public sealed class AudioMonitorModule : IToolModule, INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public bool IsWindowVisible => _window is { IsVisible: true };
+    public bool IsWindowVisible => _window is { IsVisible: true, WindowState: WindowState.Normal };
+
+    private bool IsWindowMinimized => _window is { IsVisible: true, WindowState: WindowState.Minimized };
 
     public string ToggleButtonText => IsWindowVisible ? "隐藏悬浮窗" : "显示悬浮窗";
 
-    public string StatusText => IsWindowVisible
-        ? $"监视中 · 扬声器 {_speakerCount} 个 · 麦克风 {_microphoneCount} 个"
-        : "悬浮窗已隐藏，轮询已暂停";
+    public string StatusText => IsWindowMinimized
+        ? "悬浮窗已最小化，轮询已暂停"
+        : IsWindowVisible
+            ? $"监视中 · 扬声器 {_speakerCount} 个 · 麦克风 {_microphoneCount} 个"
+            : "悬浮窗已隐藏，轮询已暂停";
 
     /// <summary>悬浮窗是否始终置顶。</summary>
     public bool Topmost
@@ -45,11 +49,28 @@ public sealed class AudioMonitorModule : IToolModule, INotifyPropertyChanged
         {
             if (_settings.Topmost == value) return;
             _settings.Topmost = value;
-            if (_window is not null) _window.Topmost = value;
+            _window?.ApplyTopmost(value);
             Raise(nameof(Topmost));
             ScheduleSave();
         }
     }
+
+    /// <summary>程序停止占用后，行仍在悬浮窗中保留的秒数（0 ~ 60）。</summary>
+    public int LingerSeconds
+    {
+        get => _settings.LingerSeconds;
+        set
+        {
+            int normalized = Math.Clamp(value, 0, 60);
+            if (_settings.LingerSeconds == normalized) return;
+            _settings.LingerSeconds = normalized;
+            Raise(nameof(LingerSeconds));
+            Raise(nameof(LingerLabel));
+            ScheduleSave();
+        }
+    }
+
+    public string LingerLabel => $"{LingerSeconds} 秒";
 
     /// <summary>悬浮窗不透明度，界面以 40 ~ 100 的百分比表示。</summary>
     public double OpacityPercent
@@ -77,6 +98,7 @@ public sealed class AudioMonitorModule : IToolModule, INotifyPropertyChanged
 
         // 设置文件可能被手工改坏，这里做一次范围收敛
         _settings.Opacity = Math.Clamp(double.IsFinite(_settings.Opacity) ? _settings.Opacity : 1.0, MinOpacity, 1.0);
+        _settings.LingerSeconds = Math.Clamp(_settings.LingerSeconds, 0, 60);
         if (!double.IsFinite(_settings.Width) || _settings.Width < 320) _settings.Width = 452;
         if (!double.IsFinite(_settings.Height) || _settings.Height < 240) _settings.Height = 440;
 
@@ -119,8 +141,9 @@ public sealed class AudioMonitorModule : IToolModule, INotifyPropertyChanged
         EnsureWindow();
         if (_window is null) return;
 
-        _window.Topmost = _settings.Topmost;
+        _window.ApplyTopmost(_settings.Topmost);
         _window.Opacity = Math.Clamp(_settings.Opacity, MinOpacity, 1.0);
+        if (_window.WindowState != WindowState.Normal) _window.WindowState = WindowState.Normal;
         if (!_window.IsVisible) _window.Show();
 
         _settings.WindowVisible = true;
@@ -152,8 +175,27 @@ public sealed class AudioMonitorModule : IToolModule, INotifyPropertyChanged
     {
         if (_window is not null || _context is null) return;
 
-        _window = new AudioMonitorWindow(_settings, OnHideRequested, CaptureWindowBounds);
+        _window = new AudioMonitorWindow(this, _settings, OnHideRequested, CaptureWindowBounds, OnWindowStateChanged);
         _window.Closed += OnWindowClosed;
+    }
+
+    /// <summary>最小化时停止轮询、还原时恢复；隐藏状态下的状态变化由 ShowWindow / HideWindow 处理。</summary>
+    private void OnWindowStateChanged()
+    {
+        if (_disposed || _window is null || !_window.IsVisible) return;
+
+        if (_window.WindowState == WindowState.Minimized)
+        {
+            StopPolling();
+            _speakerCount = 0;
+            _microphoneCount = 0;
+            RaiseVisibility();
+        }
+        else if (_window.WindowState == WindowState.Normal && _settings.WindowVisible)
+        {
+            StartPolling();
+            RaiseVisibility();
+        }
     }
 
     /// <summary>
@@ -259,12 +301,12 @@ public sealed class AudioMonitorModule : IToolModule, INotifyPropertyChanged
         var snapshot = Interlocked.Exchange(ref _pendingSnapshot, null);
         if (snapshot is null || _window is null || !_window.IsVisible) return;
 
-        _window.ApplySnapshot(snapshot);
+        var (speakers, microphones) = _window.ApplySnapshot(snapshot, _settings.LingerSeconds);
 
-        if (snapshot.Speakers.Count != _speakerCount || snapshot.Microphones.Count != _microphoneCount)
+        if (speakers != _speakerCount || microphones != _microphoneCount)
         {
-            _speakerCount = snapshot.Speakers.Count;
-            _microphoneCount = snapshot.Microphones.Count;
+            _speakerCount = speakers;
+            _microphoneCount = microphones;
             Raise(nameof(StatusText));
         }
     }

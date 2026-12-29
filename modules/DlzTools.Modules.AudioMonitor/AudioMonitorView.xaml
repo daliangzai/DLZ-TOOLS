@@ -52,12 +52,22 @@
                                    Margin="10,0,0,0" VerticalAlignment="Center" Width="44"/>
                     </StackPanel>
 
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="停止后保留" Foreground="#64748B" FontSize="12.5" Width="96" VerticalAlignment="Center"/>
+                        <Slider Width="200" Minimum="0" Maximum="60" SmallChange="1" LargeChange="5"
+                                TickFrequency="1" IsSnapToTickEnabled="True"
+                                Value="{Binding LingerSeconds, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding LingerLabel}" Foreground="#334155" FontSize="12.5"
+                                   Margin="10,0,0,0" VerticalAlignment="Center" Width="44"/>
+                    </StackPanel>
+
                     <CheckBox IsChecked="{Binding Topmost, Mode=TwoWay}" Content="悬浮窗始终置顶"
                               FontSize="13" Foreground="#374151" Margin="0,14,0,0"/>
                 </StackPanel>
             </Border>
 
-            <TextBlock Text="拖动悬浮窗标题栏可移动位置，拖动边缘可调整大小；点悬浮窗右上角的 × 只会隐藏它，模块仍在后台运行，在这里随时可以重新显示。位置、大小与样式设置会自动保存。"
+            <TextBlock Text="程序停止播放或录音后，对应行会在悬浮窗中再保留一段时间（默认 10 秒，可设 0–60 秒），期间响度条回落到空，超过后自动消失。拖动悬浮窗标题栏可移动位置，拖动边缘可调整大小；标题栏的图钉按钮切换置顶、短横线按钮最小化到任务栏，点右上角的 × 只会隐藏它（轮询暂停），模块仍在后台运行，在这里随时可以重新显示。位置、大小与样式设置会自动保存。"
                        TextWrapping="Wrap" Foreground="#6B7280" FontSize="12" Margin="0,14,0,0" LineHeight="19"/>
         </StackPanel>
     </ScrollViewer>

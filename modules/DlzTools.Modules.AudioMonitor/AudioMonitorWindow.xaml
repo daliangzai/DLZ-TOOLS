@@ -6,7 +6,7 @@
         Width="452" Height="440" MinWidth="320" MinHeight="240"
         WindowStartupLocation="Manual"
         WindowStyle="None" ResizeMode="CanResize"
-        ShowInTaskbar="False" ShowActivated="False"
+        ShowInTaskbar="True" ShowActivated="False"
         Background="#111827"
         FontFamily="Microsoft YaHei UI, Segoe UI"
         UseLayoutRounding="True"
@@ -36,6 +36,37 @@
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#374151"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 置顶开关按钮：选中时高亮 -->
+        <Style x:Key="ChromeToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Foreground" Value="#9CA3AF"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1F2937"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#374151"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#17304D"/>
+                                <Setter Property="Foreground" Value="#38BDF8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -86,7 +117,20 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Ellipse x:Name="LiveDot" Width="6" Height="6" Fill="#4ADE80" VerticalAlignment="Center" Margin="0,0,5,0"/>
                     <TextBlock x:Name="LiveText" Text="实时" Foreground="#86EFAC" FontSize="10.5" VerticalAlignment="Center"
-                               Margin="0,0,8,0"/>
+                               Margin="0,0,6,0"/>
+                    <ToggleButton x:Name="PinButton" Style="{StaticResource ChromeToggleButtonStyle}"
+                                  IsChecked="{Binding Topmost, Mode=TwoWay}"
+                                  AutomationProperties.Name="置顶"
+                                  ToolTip="切换置顶（始终显示在其他窗口之上）">
+                        <Path Data="M16,9 V7 L12,3 V2 A2,2 0 0 0 8,2 V3 L4,7 V9 H10 V12 L11,18 L12,12 H16 Z"
+                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                              Width="12" Height="12" Stretch="Uniform"/>
+                    </ToggleButton>
+                    <Button Style="{StaticResource ChromeButtonStyle}" Click="MinimizeButton_Click"
+                            AutomationProperties.Name="最小化"
+                            ToolTip="最小化到任务栏">
+                        <Border Width="9" Height="1.4" Background="#9CA3AF" CornerRadius="1"/>
+                    </Button>
                     <Button Style="{StaticResource ChromeButtonStyle}" Click="HideButton_Click"
                             AutomationProperties.Name="隐藏悬浮窗"
                             ToolTip="隐藏悬浮窗（可在 DLZ-TOOLS 主窗口中重新显示）">

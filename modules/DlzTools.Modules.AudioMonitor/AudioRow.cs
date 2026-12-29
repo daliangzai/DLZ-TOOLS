@@ -16,6 +16,7 @@ internal sealed class AudioRow : INotifyPropertyChanged
         DeviceName = usage.DeviceName;
         Icon = usage.Icon;
         ToolTipText = BuildToolTip(usage);
+        LastSeenTick = Environment.TickCount64;
     }
 
     public string Key { get; }
@@ -23,6 +24,9 @@ internal sealed class AudioRow : INotifyPropertyChanged
     public string DeviceName { get; }
     public ImageSource? Icon { get; }
     public string ToolTipText { get; }
+
+    /// <summary>最近一次仍在占用列表中的时刻（<see cref="Environment.TickCount64"/>），用于停止发声后的保留倒计时。</summary>
+    public long LastSeenTick { get; private set; }
 
     public double Level
     {
@@ -37,10 +41,18 @@ internal sealed class AudioRow : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    /// <summary>输入会话峰值（0..1 线性），换算到 dB 刻度并按帧衰减，得到平滑的响度条。</summary>
-    public void FeedPeak(float peak)
+    /// <summary>输入会话峰值（0..1 线性），换算到 dB 刻度并按帧衰减，得到平滑的响度条；同时刷新“最近仍占用”时间。</summary>
+    public void FeedPeak(float peak, long nowTick)
     {
-        double target = MapPeak(peak);
+        LastSeenTick = nowTick;
+        ApplyTarget(MapPeak(peak));
+    }
+
+    /// <summary>程序已不在占用列表中，但行仍在保留期内：响度条继续向 0 回落。</summary>
+    public void Decay() => ApplyTarget(0.0);
+
+    private void ApplyTarget(double target)
+    {
         double current = _level;
         // 上升即时跟随，回落按帧衰减，避免响度条抖动
         double next = target >= current ? target : Math.Max(0.0, current * 0.84 - 0.006);

@@ -9,6 +9,9 @@ public sealed class AudioMonitorSettings
     /// <summary>悬浮窗不透明度（0.4 ~ 1.0）。</summary>
     public double Opacity { get; set; } = 1.0;
 
+    /// <summary>程序停止发声后，仍在悬浮窗中保留多少秒再消失（0 ~ 60）。</summary>
+    public int LingerSeconds { get; set; } = 10;
+
     /// <summary>悬浮窗是否处于显示状态；隐藏后下次启动不再自动弹出。</summary>
     public bool WindowVisible { get; set; } = true;
 
