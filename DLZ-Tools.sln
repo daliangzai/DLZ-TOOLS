@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DlzTools.Modules.QuickNote"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DlzTools.Modules.KeepAwake", "modules\DlzTools.Modules.KeepAwake\DlzTools.Modules.KeepAwake.csproj", "{51BD23EB-8CD3-4C29-9799-F771AE130D99}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DlzTools.Modules.AudioMonitor", "modules\DlzTools.Modules.AudioMonitor\DlzTools.Modules.AudioMonitor.csproj", "{FB30F7F6-C924-4C02-B342-E4591FFE84BE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -73,6 +75,18 @@ Global
 		{51BD23EB-8CD3-4C29-9799-F771AE130D99}.Release|x64.Build.0 = Release|Any CPU
 		{51BD23EB-8CD3-4C29-9799-F771AE130D99}.Release|x86.ActiveCfg = Release|Any CPU
 		{51BD23EB-8CD3-4C29-9799-F771AE130D99}.Release|x86.Build.0 = Release|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Debug|x64.Build.0 = Debug|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Debug|x86.Build.0 = Debug|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Release|x64.ActiveCfg = Release|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Release|x64.Build.0 = Release|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Release|x86.ActiveCfg = Release|Any CPU
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -82,5 +96,6 @@ Global
 		{EFF5EFFB-011E-4309-8D70-A8283F4963E7} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{060349BD-4AD6-4FA1-B8F3-364D9EA69152} = {CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}
 		{51BD23EB-8CD3-4C29-9799-F771AE130D99} = {CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}
+		{FB30F7F6-C924-4C02-B342-E4591FFE84BE} = {CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}
 	EndGlobalSection
 EndGlobal

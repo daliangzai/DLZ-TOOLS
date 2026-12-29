@@ -2,7 +2,7 @@
 
 模块化、轻量、高鲁棒的 Windows 个人工具箱，定位类似 PowerToys：常驻托盘，每个功能是一个可独立启停、独立加载的模块。
 
-当前版本 `0.1.0` 是框架骨架，附带 2 个参考模块（快捷便签、防休眠），用来演示和验证整套模块机制。
+当前版本 `0.1.0` 附带 2 个参考模块（快捷便签、防休眠）和 1 个音频占用监视模块，用来演示和验证整套模块机制。
 
 ![主界面](docs/assets/main-window.png)
 
@@ -37,7 +37,8 @@ DLZ-TOOLS/
 │     └─ Assets/dlz.ico
 ├─ modules/
 │  ├─ DlzTools.Modules.QuickNote/     # 参考模块：快捷便签（默认启用）
-│  └─ DlzTools.Modules.KeepAwake/     # 参考模块：防休眠（默认停用）
+│  ├─ DlzTools.Modules.KeepAwake/     # 参考模块：防休眠（默认停用）
+│  └─ DlzTools.Modules.AudioMonitor/  # 音频占用监视：悬浮窗实时列出占用扬声器 / 麦克风的程序（默认启用）
 ├─ docs/
 │  ├─ ARCHITECTURE.md             # 架构、生命周期、扩展模块指南
 │  └─ assets/main-window.png
@@ -76,6 +77,13 @@ dotnet publish src\DlzTools.Host\DlzTools.Host.csproj -c Release -o publish\win-
 | --- | --- | --- | --- |
 | 快捷便签 | `quick-note` | 启用 | `Ctrl+Alt+N` 唤出 / 隐藏便签窗口，输入停止约 0.7 秒自动保存 |
 | 防休眠 | `keep-awake` | 停用 | `Ctrl+Alt+K` 切换阻止系统睡眠，可选同时保持屏幕常亮 |
+| 音频占用监视 | `audio-monitor` | 启用 | 悬浮窗上半部分列出占用扬声器的程序、下半部分列出占用麦克风的程序，每行含程序图标、名称、设备名与响度条；可在模块页隐藏 / 显示悬浮窗、调整不透明度与置顶 |
+
+关于音频占用监视：
+- 数据来自 Windows Core Audio 会话枚举，只读取程序会话的状态与峰值表，不采集任何音频内容。判断「占用」的依据是程序的音频会话处于 `Active` 状态。
+- 悬浮窗可见时每 90 ms 刷新一次峰值，会话列表每 400 ms 刷新一次（新启动的程序最迟约 0.4 秒出现）；隐藏悬浮窗后轮询完全停止。
+- 麦克风响度条只反映程序采集到的音量，麦克风被系统静音或物理静音时会保持空条，但程序行仍会显示。
+- 只通过旧版 `waveIn` 接口录音、会话停留在 `Inactive` 的程序不会列出（本机用 `waveIn` 写的测试程序即如此）；通过 WASAPI 采集的程序（会议软件、浏览器、OBS 等现代程序）可以正常识别。
 
 ### 数据位置
 

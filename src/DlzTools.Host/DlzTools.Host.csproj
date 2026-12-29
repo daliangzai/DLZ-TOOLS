@@ -21,6 +21,7 @@
     <!-- 只保证构建顺序与产物存在，不直接引用模块程序集 -->
     <ProjectReference Include="..\..\modules\DlzTools.Modules.QuickNote\DlzTools.Modules.QuickNote.csproj" ReferenceOutputAssembly="false" Private="false" />
     <ProjectReference Include="..\..\modules\DlzTools.Modules.KeepAwake\DlzTools.Modules.KeepAwake.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <ProjectReference Include="..\..\modules\DlzTools.Modules.AudioMonitor\DlzTools.Modules.AudioMonitor.csproj" ReferenceOutputAssembly="false" Private="false" />
   </ItemGroup>
 
   <ItemGroup>

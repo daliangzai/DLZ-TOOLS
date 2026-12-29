@@ -1,0 +1,10 @@
+{
+  "id": "audio-monitor",
+  "name": "音频占用监视",
+  "description": "悬浮窗实时显示正在占用扬声器和麦克风的程序，含程序图标、名称、设备名与响度条。",
+  "version": "0.1.0",
+  "assembly": "DlzTools.Modules.AudioMonitor.dll",
+  "entryType": "DlzTools.Modules.AudioMonitor.AudioMonitorModule",
+  "author": "DLZ",
+  "defaultEnabled": true
+}
